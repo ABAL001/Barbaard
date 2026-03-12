@@ -7,69 +7,56 @@ import PaymentButtons from './PaymentButtons';
 interface NextClientCardProps {
   transaction: Transaction;
   onPayment: (id: string, method: 'cash' | 'bancontact') => void;
-  onCashCheck: (id: string, checked: boolean) => void;
-  onConfirmCash: (id: string) => void;
   onNoShow: (id: string) => void;
 }
 
-export default function NextClientCard({ transaction, onPayment, onCashCheck, onConfirmCash, onNoShow }: NextClientCardProps) {
-  const hasCashSelected = transaction.payment_method === 'cash';
-
+export default function NextClientCard({ transaction, onPayment, onNoShow }: NextClientCardProps) {
   return (
-    <div className="mx-4 mt-4">
-      <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2">
-        <span className="w-2 h-2 bg-brand-gold rounded-full animate-pulse" />
-        Volgende klant
-      </p>
-      <div className={`rounded-2xl shadow-lg p-5 transition-colors ${
-        hasCashSelected ? 'bg-green-50 border-2 border-green-200' : 'bg-white border border-brand-gold/20'
-      }`}>
+    <div className="mx-4 mt-4 animate-card-in">
+      {/* Section label */}
+      <div className="flex items-center gap-2 mb-2">
+        <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-gold" />
+        </span>
+        <span className="text-xs font-bold text-brand-light/70 uppercase tracking-widest">
+          Volgende klant
+        </span>
+      </div>
+
+      {/* Card */}
+      <div className="rounded-2xl p-5 bg-white border-2 border-brand-gold/20 shadow-xl shadow-brand/5 animate-pulse-glow transition-all duration-300">
+        {/* Header: time + price */}
         <div className="flex justify-between items-start mb-1">
-          <span className="text-sm text-gray-400">{transaction.time || ''}</span>
-          <span className="text-xl font-bold text-gray-900">{formatPrice(transaction.amount)}</span>
+          <div className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-brand-gold/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span className="text-sm font-medium text-brand-light/60">{transaction.time || ''}</span>
+          </div>
+          <span className="text-2xl font-extrabold text-brand-light">{formatPrice(transaction.amount)}</span>
         </div>
 
+        {/* Client name */}
         {transaction.client_name && (
-          <p className="text-lg font-semibold text-gray-800">{transaction.client_name}</p>
+          <p className="text-xl font-bold text-brand-light mt-1">{transaction.client_name}</p>
         )}
-        <p className="text-gray-500 mb-4">{transaction.description}</p>
+        <p className="text-sm text-brand-light/60 font-medium mb-5">{transaction.description}</p>
 
+        {/* Payment buttons — 1 tik = klaar */}
         <PaymentButtons
-          selected={transaction.payment_method}
+          selected={null}
           onSelect={(method) => onPayment(transaction.id, method)}
           size="large"
         />
 
-        {/* Kasboek stap: verschijnt na tik op KAS */}
-        {hasCashSelected && (
-          <div className="mt-4 space-y-3">
-            <label className="flex items-center gap-3 p-3 bg-white rounded-xl cursor-pointer active:bg-green-50 transition-colors border border-green-200">
-              <input
-                type="checkbox"
-                checked={transaction.cash_checked}
-                onChange={(e) => onCashCheck(transaction.id, e.target.checked)}
-                className="w-6 h-6 rounded accent-green-600"
-              />
-              <span className="text-green-800 font-medium text-lg">In kasboek opnemen</span>
-            </label>
-
-            <button
-              onClick={() => onConfirmCash(transaction.id)}
-              className="w-full py-3 bg-green-600 text-white font-semibold rounded-xl active:bg-green-700 transition-colors text-lg"
-            >
-              Klaar
-            </button>
-          </div>
-        )}
-
-        {!hasCashSelected && (
-          <button
-            onClick={() => onNoShow(transaction.id)}
-            className="w-full mt-3 py-2 text-sm text-gray-400 active:text-gray-600 transition-colors"
-          >
-            Niet komen opdagen
-          </button>
-        )}
+        {/* No-show link */}
+        <button
+          onClick={() => onNoShow(transaction.id)}
+          className="w-full mt-3 py-2.5 text-sm text-brand-light/50 active:text-brand-light/70 transition-colors"
+        >
+          Niet komen opdagen
+        </button>
       </div>
     </div>
   );

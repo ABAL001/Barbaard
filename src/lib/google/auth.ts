@@ -59,5 +59,19 @@ export async function getAuthenticatedClient() {
 
   const client = getOAuth2Client();
   client.setCredentials({ refresh_token: data.value });
+
+  // When Google rotates the refresh token, save the new one
+  client.on('tokens', async (tokens) => {
+    if (tokens.refresh_token) {
+      await supabase
+        .from('settings')
+        .upsert({
+          key: 'google_refresh_token',
+          value: tokens.refresh_token,
+          updated_at: new Date().toISOString(),
+        });
+    }
+  });
+
   return client;
 }

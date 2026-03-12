@@ -54,28 +54,34 @@ export default function AddItemDialog({ open, onClose, onAdd }: AddItemDialogPro
     : !!description && !!amount && !isNaN(parseFloat(amount.replace(',', '.')));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40" onClick={resetAndClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm" onClick={resetAndClose}>
       <div
-        className="w-full max-w-lg bg-white rounded-t-2xl p-5 pb-8 animate-slide-up"
+        className="w-full max-w-lg bg-white rounded-t-3xl p-5 pb-8 animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4" />
-        <h2 className="text-lg font-bold mb-4">Item toevoegen</h2>
+        {/* Handle bar - Sara: duidelijke swipe hint */}
+        <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-5" />
 
-        {/* Mode toggle */}
-        <div className="flex gap-2 mb-4">
+        <h2 className="text-xl font-extrabold text-brand-light mb-4">Item toevoegen</h2>
+
+        {/* Mode toggle - Vincent: BarBaard styling */}
+        <div className="flex gap-2 mb-5 bg-brand-cream rounded-xl p-1">
           <button
             onClick={() => setMode('service')}
-            className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${
-              mode === 'service' ? 'bg-brand text-white' : 'bg-gray-100 text-gray-600'
+            className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${
+              mode === 'service'
+                ? 'bg-white text-brand-light shadow-sm'
+                : 'text-brand-light/40'
             }`}
           >
             Dienst kiezen
           </button>
           <button
             onClick={() => setMode('custom')}
-            className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${
-              mode === 'custom' ? 'bg-brand text-white' : 'bg-gray-100 text-gray-600'
+            className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${
+              mode === 'custom'
+                ? 'bg-white text-brand-light shadow-sm'
+                : 'text-brand-light/40'
             }`}
           >
             Vrij item
@@ -83,20 +89,20 @@ export default function AddItemDialog({ open, onClose, onAdd }: AddItemDialogPro
         </div>
 
         {mode === 'service' ? (
-          <div className="space-y-2 max-h-60 overflow-y-auto">
+          <div className="space-y-1.5 max-h-[45vh] overflow-y-auto -mx-1 px-1">
             {SERVICES.map((service) => (
               <button
                 key={service.id}
                 onClick={() => setSelectedService(service.id)}
-                className={`w-full flex justify-between items-center p-3 rounded-xl text-left transition-colors ${
+                className={`btn-tap w-full flex justify-between items-center p-3.5 rounded-xl text-left transition-all ${
                   selectedService === service.id
-                    ? 'bg-brand text-white'
-                    : 'bg-gray-50 text-gray-700 active:bg-gray-100'
+                    ? 'bg-brand text-white shadow-md'
+                    : 'bg-gray-50 text-brand-light active:bg-brand-cream border border-transparent'
                 }`}
               >
-                <span className="text-sm">{service.name}</span>
-                <span className="font-semibold text-sm">
-                  {`€ ${(service.price / 100).toFixed(2).replace('.', ',')}`}
+                <span className="text-sm font-medium">{service.name}</span>
+                <span className="font-bold text-sm tabular-nums">
+                  {`\u20AC ${(service.price / 100).toFixed(2).replace('.', ',')}`}
                 </span>
               </button>
             ))}
@@ -108,7 +114,7 @@ export default function AddItemDialog({ open, onClose, onAdd }: AddItemDialogPro
               placeholder="Beschrijving (bv. Product)"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand"
+              className="w-full p-3.5 rounded-xl border-2 border-gray-100 text-sm font-medium focus:outline-none focus:border-brand-gold transition-colors bg-gray-50"
             />
             <input
               type="text"
@@ -116,22 +122,23 @@ export default function AddItemDialog({ open, onClose, onAdd }: AddItemDialogPro
               placeholder="Bedrag (bv. 12,50)"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand"
+              className="w-full p-3.5 rounded-xl border-2 border-gray-100 text-sm font-medium focus:outline-none focus:border-brand-gold transition-colors bg-gray-50"
             />
           </div>
         )}
 
-        <div className="flex gap-3 mt-4">
+        {/* Action buttons - Sara: grote touch targets */}
+        <div className="flex gap-3 mt-5">
           <button
             onClick={resetAndClose}
-            className="flex-1 py-3 rounded-xl bg-gray-100 text-gray-600 font-medium active:bg-gray-200"
+            className="btn-tap flex-1 py-3.5 rounded-xl bg-gray-100 text-brand-light/50 font-bold active:bg-gray-200 transition-colors"
           >
             Annuleer
           </button>
           <button
             onClick={handleSubmit}
             disabled={!canSubmit}
-            className="flex-1 py-3 rounded-xl bg-brand text-white font-medium active:bg-brand-light disabled:opacity-40 disabled:active:bg-brand"
+            className="btn-tap flex-1 py-3.5 rounded-xl bg-brand text-white font-bold active:bg-brand-light disabled:opacity-30 transition-all shadow-md shadow-brand/20 disabled:shadow-none"
           >
             Toevoegen
           </button>

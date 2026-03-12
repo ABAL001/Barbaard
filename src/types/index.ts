@@ -25,3 +25,37 @@ export interface Transaction {
 
 export type TransactionCreate = Omit<Transaction, 'id' | 'created_at' | 'updated_at'>;
 export type TransactionUpdate = Partial<Pick<Transaction, 'payment_method' | 'status' | 'cash_checked' | 'description' | 'amount' | 'service_id' | 'sort_order'>>;
+
+// Dagontvangstenboek: samenvatting per dag
+export interface DaySummaryData {
+  date: string;
+  clientCount: number;
+  noShowCount: number;
+  cashTotal: number;       // eurocenten
+  bancontactTotal: number;
+  dayTotal: number;
+  correctedTotal: number;  // minus no-show bedragen
+  isClosed: boolean;
+}
+
+// Maandoverzicht
+export interface MonthSummaryData {
+  month: string;           // YYYY-MM
+  days: DaySummaryData[];
+  totalCash: number;
+  totalBancontact: number;
+  grandTotal: number;
+  totalCorrected: number;
+  totalClients: number;
+  totalNoShows: number;
+  workingDays: number;
+}
+
+// Kasboek: lopend kassaldo
+export interface KasboekEntry {
+  date: string;
+  description: string;
+  cashIn: number;
+  cashOut: number;
+  balance: number;
+}

@@ -7,14 +7,25 @@
   --color-brand-warm: #8b6914;
   --color-brand-gold: #d4a574;
   --color-brand-cream: #f5efe6;
-  --color-cash: #2d6a30;
-  --color-cash-light: #e8f5e9;
-  --color-bancontact: #1a5276;
-  --color-bancontact-light: #e3f2fd;
+  --color-brand-amber: #b8860b;
+
+  /* Betaalmethoden */
+  --color-cash: #16a34a;
+  --color-cash-dark: #15803d;
+  --color-cash-bg: #f0fdf4;
+  --color-cash-border: #bbf7d0;
+  --color-bc: #2563eb;
+  --color-bc-dark: #1d4ed8;
+  --color-bc-bg: #eff6ff;
+  --color-bc-border: #bfdbfe;
+
+  /* Gamification */
+  --color-streak: #f59e0b;
+  --color-progress: #d4a574;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   user-select: none;
@@ -32,12 +43,224 @@ body {
   overscroll-behavior: none;
 }
 
+/* ===== RUBEN: Animaties & Transitions ===== */
+
 /* Slide-up animation for dialogs */
 @keyframes slide-up {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+  from { transform: translateY(100%); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .animate-slide-up {
-  animation: slide-up 0.3s ease-out;
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Card entrance animation */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-card-in {
+  animation: card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade in for list items */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out both;
+}
+
+/* Celebration bounce */
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1) rotate(-3deg); }
+  50% { transform: scale(1.15); }
+  75% { transform: scale(1.1) rotate(3deg); }
+}
+
+.animate-celebrate {
+  animation: celebrate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Confetti particles */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(60px) rotate(360deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti-fall 1.5s ease-out forwards;
+}
+
+/* Progress bar fill */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.animate-progress {
+  animation: progress-fill 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pulse glow for next client */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 165, 116, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(212, 165, 116, 0); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Streak fire wiggle */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.3s ease-in-out;
+}
+
+/* Smooth expand/collapse */
+@keyframes expand {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 300px; }
+}
+
+.animate-expand {
+  animation: expand 0.25s ease-out;
+  overflow: hidden;
+}
+
+/* Button tap feedback */
+.btn-tap {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-tap:active {
+  transform: scale(0.95);
+}
+
+/* Row stagger entrance voor maandoverzicht tabel */
+@keyframes row-enter {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-row-enter {
+  animation: row-enter 0.3s ease-out both;
+}
+
+/* Page enter transition */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== RUBEN: Success checkmark burst ===== */
+@keyframes success-check {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  50% { transform: scale(1.3) rotate(0deg); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-success-check {
+  animation: success-check 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Confetti particles — individuele deeltjes */
+@keyframes confetti-1 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(-60px, 80px) rotate(360deg) scale(0); opacity: 0; }
+}
+@keyframes confetti-2 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(50px, 90px) rotate(-300deg) scale(0); opacity: 0; }
+}
+@keyframes confetti-3 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(-30px, 100px) rotate(270deg) scale(0); opacity: 0; }
+}
+@keyframes confetti-4 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(70px, 70px) rotate(-240deg) scale(0); opacity: 0; }
+}
+@keyframes confetti-5 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(20px, 110px) rotate(400deg) scale(0); opacity: 0; }
+}
+@keyframes confetti-6 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(-50px, 95px) rotate(-350deg) scale(0); opacity: 0; }
+}
+
+.confetti-piece:nth-child(1) { animation: confetti-1 1.2s ease-out forwards; }
+.confetti-piece:nth-child(2) { animation: confetti-2 1.3s ease-out 0.05s forwards; }
+.confetti-piece:nth-child(3) { animation: confetti-3 1.1s ease-out 0.1s forwards; }
+.confetti-piece:nth-child(4) { animation: confetti-4 1.4s ease-out 0.02s forwards; }
+.confetti-piece:nth-child(5) { animation: confetti-5 1.25s ease-out 0.08s forwards; }
+.confetti-piece:nth-child(6) { animation: confetti-6 1.15s ease-out 0.12s forwards; }
+
+/* ===== RUBEN: Skeleton shimmer loader ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0ebe4 25%, #faf7f2 50%, #f0ebe4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ===== RUBEN: FAB pulse hint ===== */
+@keyframes fab-in {
+  0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-fab-in {
+  animation: fab-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== LIAM: Streak glow ===== */
+@keyframes streak-glow {
+  0%, 100% { text-shadow: 0 0 4px rgba(245, 158, 11, 0.3); }
+  50% { text-shadow: 0 0 12px rgba(245, 158, 11, 0.6); }
+}
+
+.animate-streak-glow {
+  animation: streak-glow 2s ease-in-out infinite;
+}
+
+/* ===== NADIA: Focus states voor accessibility ===== */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ===== VINCENT: Smooth scrollbar ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(44, 24, 16, 0.15);
+  border-radius: 4px;
 }

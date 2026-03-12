@@ -1,6 +1,27 @@
 import { google } from 'googleapis';
 import { getAuthenticatedClient } from './auth';
 
+/**
+ * Get the UTC offset string (e.g. "+01:00" or "+02:00") for a date in a timezone.
+ * Handles winter/summer time automatically.
+ */
+function getTimezoneOffset(dateStr: string, timeZone: string): string {
+  const date = new Date(`${dateStr}T12:00:00Z`);
+  const formatter = new Intl.DateTimeFormat('en', {
+    timeZone,
+    timeZoneName: 'longOffset',
+  });
+  const parts = formatter.formatToParts(date);
+  const tzPart = parts.find(p => p.type === 'timeZoneName');
+  // Intl returns "GMT+1" or "GMT+2" — convert to "+01:00" / "+02:00"
+  const match = tzPart?.value?.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!match) return '+01:00'; // fallback to CET
+  const sign = match[1];
+  const hours = match[2].padStart(2, '0');
+  const minutes = match[3] || '00';
+  return `${sign}${hours}:${minutes}`;
+}
+
 export interface CalendarEvent {
   id: string;
   summary: string; // Event title (usually contains service name)
@@ -20,9 +41,11 @@ export async function getEventsForDate(date: string): Promise<CalendarEvent[]> {
 
   const calendar = google.calendar({ version: 'v3', auth });
 
-  // Create start and end of day in Brussels timezone
-  const timeMin = `${date}T00:00:00+01:00`;
-  const timeMax = `${date}T23:59:59+01:00`;
+  // Build timezone-aware timestamps using Intl to get the correct UTC offset
+  // This handles CET (+01:00) vs CEST (+02:00) automatically
+  const tzOffset = getTimezoneOffset(date, 'Europe/Brussels');
+  const timeMin = `${date}T00:00:00${tzOffset}`;
+  const timeMax = `${date}T23:59:59${tzOffset}`;
 
   const response = await calendar.events.list({
     calendarId: 'primary',
