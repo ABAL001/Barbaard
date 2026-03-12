@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* BarBaard branding: warm, donker hout, vintage barbershop */
+  --color-brand: #2c1810;
+  --color-brand-light: #3d2b1f;
+  --color-brand-warm: #8b6914;
+  --color-brand-gold: #d4a574;
+  --color-brand-cream: #f5efe6;
+  --color-cash: #2d6a30;
+  --color-cash-light: #e8f5e9;
+  --color-bancontact: #1a5276;
+  --color-bancontact-light: #e3f2fd;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Prevent iOS bounce scroll */
+html {
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  overflow: auto;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+/* Slide-up animation for dialogs */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
